@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Surprise For Bestie ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-bg: #fdf2f6;
+      --pink-grid: rgba(244, 182, 204, 0.28);
+      --pink-primary: #ff5c93;
+      --pink-soft: #ffb3cd;
+      --pink-light: #ffe4ee;
+      --wine-dark: #4a1c2d;
+      --wine-muted: #8c5a6c;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --shadow-soft: 0 18px 45px rgba(214, 112, 149, 0.16);
+      --shadow-card: 0 10px 30px rgba(74, 28, 45, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--wine-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--pink-bg);
+      background-image:
+        linear-gradient(90deg, var(--pink-grid) 50%, transparent 50%),
+        linear-gradient(var(--pink-grid) 50%, transparent 50%);
+      background-size: 44px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 20px 14px 95px;
+    }
+
+    /* Floating Sparkles */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .float-particle {
+      position: absolute;
+      color: #ff85af;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg) scale(0.8); opacity: 0; }
+      20% { opacity: 0.55; }
+      80% { opacity: 0.55; }
+      100% { transform: translateY(-10vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* Screen Container */
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 920px;
+      z-index: 2;
+      animation: fadeScaleIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes fadeScaleIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ================= SCREEN 1: PASSCODE LOCK ================= */
+    .lock-card {
+      background: var(--card-bg);
+      border: 2px solid #ffe0ec;
+      border-radius: 32px;
+      box-shadow: var(--shadow-soft);
+      padding: 40px 44px;
+      width: 100%;
+      max-width: 820px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      position: relative;
+    }
+
+    .lock-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+.photo-collage {
+  position: relative;
+  width: 280px;
+  height: 265px;
+  margin-bottom: 14px;
+}
+
+.radius-frame {
+  position: absolute;
+  width: 158px;
+  height: 158px;
+  border-radius: 34px;
+  padding: 5px;
+  background: linear-gradient(135deg, #ffd1e1, #ff85af);
+  box-shadow: 0 10px 22px rgba(255, 92, 147, 0.24);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+  cursor: pointer;
+}
+
+.radius-frame.top-left {
+  top: 0;
+  left: 6px;
+  transform: rotate(-6deg);
+  z-index: 1;
+}
+
+.radius-frame.bottom-right {
+  bottom: 4px;
+  right: 6px;
+  transform: rotate(6deg);
+  z-index: 2;
+}
+
+.radius-frame.top-left:hover {
+  transform: rotate(0deg) scale(1.08);
+  box-shadow: 0 16px 30px rgba(255, 92, 147, 0.38);
+  z-index: 4;
+}
+
+.radius-frame.bottom-right:hover {
+  transform: rotate(0deg) scale(1.08);
+  box-shadow: 0 16px 30px rgba(255, 92, 147, 0.38);
+  z-index: 4;
+}
+
+.radius-frame img {
+  width: 100%;
+  height: 100%;
+  border-radius: 29px;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  background: #fff5f8;
+  transition: transform 0.35s ease;
+}
+
+.radius-frame:hover img {
+  transform: scale(1.04);
+}
+
+    .for-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--pink-primary);
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .subtitle-handwriting {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.55rem;
+      color: var(--wine-dark);
+      text-align: center;
+    }
+
+    .lock-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lock-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.1rem;
+      color: var(--wine-dark);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .heart-dots {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .heart-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.8px solid #f2b8ce;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: #f2b8ce;
+      background: #fff9fb;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .heart-dot.filled {
+      background: var(--pink-primary);
+      border-color: var(--pink-primary);
+      color: #fff;
+      transform: scale(1.15);
+      box-shadow: 0 4px 12px rgba(255, 92, 147, 0.35);
+    }
+
+    .heart-dots.shake {
+      animation: shakeError 0.4s ease;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 64px);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .key-btn {
+      width: 64px;
+      height: 54px;
+      border-radius: 16px;
+      border: 1.5px solid #f7d5e2;
+      background: #ffffff;
+      color: var(--wine-dark);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(214, 112, 149, 0.08);
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .key-btn:hover {
+      background: #fff0f6;
+      border-color: var(--pink-soft);
+      transform: translateY(-2px);
+    }
+
+    .key-btn:active {
+      transform: scale(0.93);
+    }
+
+    .key-btn.action-clear {
+      color: var(--pink-primary);
+      font-size: 1.15rem;
+    }
+
+    .key-btn.action-enter {
+      background: linear-gradient(135deg, #ff699c, #ff4785);
+      color: white;
+      border: none;
+      box-shadow: 0 6px 16px rgba(255, 71, 133, 0.32);
+    }
+
+    .hint-text {
+      font-size: 0.8rem;
+      color: var(--wine-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ================= SCREEN 2: UNLOCKED SURPRISES ================= */
+    .section-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .serif-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-weight: 700;
+      color: var(--wine-dark);
+      letter-spacing: 1px;
+      line-height: 1.15;
+    }
+
+    .sub-caption {
+      font-size: 0.92rem;
+      color: var(--wine-muted);
+      margin-top: 6px;
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(170px, 210px));
+      gap: 28px;
+      justify-content: center;
+      margin: 16px 0 34px;
+    }
+
+    .gift-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid #ffd8e7;
+      border-radius: 26px;
+      padding: 26px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .gift-card:hover {
+      transform: translateY(-10px) scale(1.04);
+      background: #ffffff;
+      border-color: var(--pink-primary);
+      box-shadow: 0 16px 34px rgba(255, 92, 147, 0.22);
+    }
+
+    .gift-box-anim {
+      animation: wiggleGift 2.8s ease-in-out infinite;
+    }
+
+    .gift-card:nth-child(2) .gift-box-anim { animation-delay: 0.4s; }
+    .gift-card:nth-child(3) .gift-box-anim { animation-delay: 0.8s; }
+
+    @keyframes wiggleGift {
+      0%, 100% { transform: rotate(0deg); }
+      15% { transform: rotate(-5deg); }
+      30% { transform: rotate(5deg); }
+      45% { transform: rotate(-3deg); }
+      60% { transform: rotate(3deg); }
+      75% { transform: rotate(0deg); }
+    }
+
+    .gift-label {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--wine-dark);
+      background: var(--pink-light);
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    .lock-screen-link {
+      background: none;
+      border: none;
+      color: var(--wine-muted);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+
+    .lock-screen-link:hover {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--pink-primary);
+    }
+
+    /* ================= SCREEN 3: YOUR FAVORITE TULIPS ================= */
+    .pill-badge {
+      background: #ffffff;
+      border: 1.5px solid #ffd4e5;
+      color: var(--pink-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(255, 92, 147, 0.1);
+    }
+
+    .tulips-stage {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0;
+    }
+
+    .center-cat {
+      z-index: 2;
+      animation: catBob 3s ease-in-out infinite;
+      filter: drop-shadow(0 12px 20px rgba(74, 28, 45, 0.14));
+    }
+
+    @keyframes catBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .tulip-btn {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #ffd6e6;
+      border-radius: 50%;
+      width: 74px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 92, 147, 0.16);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 3;
+    }
+
+    .tulip-btn:hover {
+      transform: scale(1.18) rotate(6deg);
+      border-color: var(--pink-primary);
+      background: #fff;
+    }
+
+    .tulip-btn.visited {
+      background: #ffe8f1;
+      border-color: var(--pink-primary);
+    }
+
+    /* 6 Tulip positions matching the video layout */
+    .t-1 { top: 14%; left: 16%; }
+    .t-2 { top: 46%; left: 8%; }
+    .t-3 { bottom: 10%; left: 18%; }
+    .t-4 { top: 14%; right: 16%; }
+    .t-5 { top: 46%; right: 8%; }
+    .t-6 { bottom: 10%; right: 18%; }
+
+    /* Tulip Modal Overlay */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 28, 45, 0.35);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .tulip-modal {
+      background: #ffffff;
+      border: 2px solid #ffd8e8;
+      border-radius: 26px;
+      padding: 30px 28px 24px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(74, 28, 45, 0.22);
+      animation: popModal 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popModal {
+      from { transform: scale(0.82); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #fff0f6;
+      color: var(--wine-dark);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .modal-doodle {
+      margin: 4px auto 14px;
+    }
+
+    .modal-quote {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--wine-dark);
+      margin-bottom: 10px;
+    }
+
+    .modal-tap {
+      font-size: 0.78rem;
+      color: var(--wine-muted);
+    }
+
+    /* ================= SCREEN 4: SONGS THAT REMIND ME OF YOU ================= */
+    .music-board {
+      background: var(--card-bg);
+      border: 2px solid #ffe0ec;
+      border-radius: 30px;
+      box-shadow: var(--shadow-soft);
+      padding: 24px 30px 30px;
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .music-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .staff-doodle {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .lyrics-banner {
+      background: #a3335d;
+      color: #fff;
+      padding: 16px 24px;
+      border-radius: 16px;
+      min-width: 270px;
+      flex: 1;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      box-shadow: 0 8px 20px rgba(163, 51, 93, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .music-main-grid {
+      display: grid;
+      grid-template-columns: 250px 1fr 240px;
+      gap: 20px;
+      align-items: center;
+    }
+
+    /* Dark Spotify-style Phone Card */
+    .spotify-card {
+      background: #191414;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .album-cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 55%, #a18cd1 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .album-cover-art {
+      font-size: 3.2rem;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2));
+    }
+
+    .album-tag {
+      font-size: 0.72rem;
+      background: rgba(0,0,0,0.35);
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-top: 6px;
+    }
+
+    .song-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .song-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .song-artist {
+      font-size: 0.78rem;
+      color: #b3b3b3;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background: #404040;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 35%;
+      background: #ff699c;
+      border-radius: 4px;
+      transition: width 0.4s linear;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .ctrl-btn:hover { opacity: 1; transform: scale(1.1); }
+
+    .play-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #191414;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(255,255,255,0.2);
+    }
+
+    .music-center-title {
+      text-align: center;
+    }
+
+    .stacked-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.9rem;
+      line-height: 1.05;
+      color: var(--wine-dark);
+      margin-bottom: 12px;
+    }
+
+    /* Spinning Vinyl Record */
+    .vinyl-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl-disc {
+      width: 215px;
+      height: 215px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          #161616 0px,
+          #161616 4px,
+          #262626 5px,
+          #181818 7px
+        );
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: spinVinyl 7s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.spinning {
+      animation-play-state: running;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-label {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffd6e6 0%, #ff9ec2 100%);
+      border: 3px solid #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--wine-dark);
+      text-align: center;
+      position: relative;
+    }
+
+    .vinyl-hole {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #191414;
+      margin-top: 3px;
+    }
+
+    /* ================= SCREEN 5: LOVE LETTER ENVELOPE ================= */
+    .letter-actions-top {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      width: 100%;
+      max-width: 720px;
+      margin-bottom: 14px;
+    }
+
+    .mini-pill-btn {
+      background: #ffffff;
+      border: 1.5px solid #ffd5e5;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--wine-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(214, 112, 149, 0.1);
+      transition: all 0.2s;
+    }
+
+    .mini-pill-btn:hover {
+      background: var(--pink-light);
+      color: var(--pink-primary);
+    }
+
+    /* Closed Envelope View */
+    .envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    .bear-peeking {
+      margin-bottom: -18px;
+      z-index: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-stage:hover .bear-peeking {
+      transform: translateY(-6px);
+    }
+
+    .envelope-box {
+      width: 320px;
+      height: 205px;
+      background: linear-gradient(145deg, #ffc4da, #ffa8c8);
+      border-radius: 18px;
+      position: relative;
+      box-shadow: 0 18px 36px rgba(214, 112, 149, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      overflow: hidden;
+      border: 2px solid #fff;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 160px solid transparent;
+      border-right: 160px solid transparent;
+      border-top: 112px solid #ff94bc;
+    }
+
+    .envelope-card-center {
+      background: #fff;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.75rem;
+      color: var(--wine-dark);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      z-index: 3;
+      border: 1.5px dashed #ff8fb7;
+    }
+
+    .tap-envelope-hint {
+      margin-top: 16px;
+      background: #fff;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--wine-muted);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    /* Opened Lined Letter Paper */
+    .letter-paper-wrap {
+      display: none;
+      width: 100%;
+      max-width: 720px;
+      position: relative;
+      animation: unfoldPaper 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .letter-paper-wrap.open {
+      display: block;
+    }
+
+    @keyframes unfoldPaper {
+      from { opacity: 0; transform: translateY(24px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .lined-paper {
+      background-color: #fffdfa;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        #f2dce4 32px
+      );
+      border: 2px solid #ffd6e6;
+      border-radius: 24px;
+      padding: 34px 40px 42px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .letter-top-doodle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .letter-greeting {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--pink-primary);
+      margin-bottom: 16px;
+    }
+
+    .letter-body {
+      font-size: 1.03rem;
+      line-height: 32px;
+      color: var(--wine-dark);
+      font-weight: 500;
+      min-height: 224px;
+    }
+
+    .letter-body p {
+      margin-bottom: 16px;
+    }
+
+    .letter-signoff {
+      margin-top: 18px;
+      text-align: right;
+    }
+
+    .sign-small {
+      font-size: 0.85rem;
+      color: var(--wine-muted);
+      font-style: italic;
+    }
+
+    .sign-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--wine-dark);
+    }
+
+    /* Corner Stickers on Letter */
+    .sticker {
+      position: absolute;
+      font-size: 2.3rem;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
+      user-select: none;
+    }
+    .st-tl { top: -18px; left: -14px; transform: rotate(-12deg); }
+    .st-tr { top: 38%; right: -18px; transform: rotate(10deg); }
+    .st-bl { bottom: -18px; left: -14px; transform: rotate(-8deg); }
+    .st-br { bottom: -18px; right: -14px; transform: rotate(8deg); }
+
+    /* ================= SIDE NAVIGATION ARROWS ================= */
+    .side-nav-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.8px solid #ffc9de;
+      color: var(--pink-primary);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(214, 112, 149, 0.18);
+      z-index: 20;
+      transition: all 0.2s ease;
+    }
+
+    .side-nav-btn:hover {
+      background: var(--pink-primary);
+      color: #fff;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .side-nav-btn.visible { display: flex; }
+    .side-nav-prev { left: 16px; }
+    .side-nav-next { right: 16px; }
+
+    /* ================= BOTTOM AUDIO WAVEFORM BAR ================= */
+    .bottom-audio-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.8px solid #ffd4e5;
+      border-radius: 999px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 28px rgba(214, 112, 149, 0.22);
+      z-index: 30;
+    }
+
+    .audio-play-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--pink-primary);
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(255, 92, 147, 0.35);
+    }
+
+    .waveform-bars {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 24px;
+    }
+
+    .wave-bar {
+      width: 3px;
+      height: 8px;
+      background: #ff9ec2;
+      border-radius: 3px;
+      transition: height 0.15s ease;
+    }
+
+    .waveform-bars.playing .wave-bar {
+      background: var(--pink-primary);
+      animation: waveBounce 0.7s ease-in-out infinite alternate;
+    }
+
+    .wave-bar:nth-child(odd) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3n) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4n) { animation-delay: 0.45s; }
+
+    @keyframes waveBounce {
+      0% { height: 6px; }
+      100% { height: 22px; }
+    }
+
+    .audio-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--wine-dark);
+      white-space: nowrap;
+    }
+
+    /* ================= RESPONSIVE DESIGN ================= */
+    @media (max-width: 780px) {
+      .lock-card {
+        grid-template-columns: 1fr;
+        padding: 28px 20px;
+        gap: 20px;
+      }
+.photo-collage {
+  width: 245px;
+  height: 225px;
+}
+
+.radius-frame {
+  width: 136px;
+  height: 136px;
+  border-radius: 28px;
+}
+
+.radius-frame img {
+  border-radius: 23px;
+}
+
+      .gifts-grid {
+        grid-template-columns: 1fr;
+        max-width: 240px;
+        gap: 18px;
+      }
+
+      .music-main-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+
+      .spotify-card {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .tulips-stage {
+        height: 320px;
+      }
+
+      .tulip-btn {
+        width: 60px;
+        height: 60px;
+      }
+
+      .t-1 { left: 6%; }
+      .t-2 { left: 2%; }
+      .t-3 { left: 8%; }
+      .t-4 { right: 6%; }
+      .t-5 { right: 2%; }
+      .t-6 { right: 8%; }
+
+      .lined-paper {
+        padding: 26px 20px 32px;
+      }
+
+      .side-nav-btn {
+        width: 38px;
+        height: 38px;
+      }
+      .side-nav-prev { left: 8px; }
+      .side-nav-next { right: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Ambient Particles -->
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- Left / Right Quick Navigation Arrows -->
+  <button class="side-nav-btn side-nav-prev" id="prevNavBtn" title="Previous">‹</button>
+  <button class="side-nav-btn side-nav-next" id="nextNavBtn" title="Next">›</button>
+
+  <!-- ==================== SCREEN 1: PASSCODE LOCK ==================== -->
+  <section class="screen active" id="screen-lock">
+    <div class="lock-card">
+      <div class="lock-left">
+      <div class="photo-collage">
+  <!-- Photo 1 (Rounded Frame) -->
+  <div class="radius-frame top-left">
+    <img src="img1.jpg" alt="Photo 1">
+  </div>
+
+  <!-- Photo 2 (Rounded Frame) -->
+  <div class="radius-frame bottom-right">
+    <img src="img2.jpg" alt="Photo 2">
+  </div>
+</div>
+        <div class="for-badge">For Bestie ♥</div>
+        <div class="subtitle-handwriting">A little world created just for us</div>
+      </div>
+
+      <div class="lock-right">
+        <h1 class="lock-title">Enter our secret code</h1>
+
+        <div class="heart-dots" id="heartDots">
+          <div class="heart-dot" id="dot-0">♥</div>
+          <div class="heart-dot" id="dot-1">♥</div>
+          <div class="heart-dot" id="dot-2">♥</div>
+          <div class="heart-dot" id="dot-3">♥</div>
+        </div>
+
+        <div class="keypad">
+          <button class="key-btn" data-key="1">1</button>
+          <button class="key-btn" data-key="2">2</button>
+          <button class="key-btn" data-key="3">3</button>
+          <button class="key-btn" data-key="4">4</button>
+          <button class="key-btn" data-key="5">5</button>
+          <button class="key-btn" data-key="6">6</button>
+          <button class="key-btn" data-key="7">7</button>
+          <button class="key-btn" data-key="8">8</button>
+          <button class="key-btn" data-key="9">9</button>
+          <button class="key-btn action-clear" id="clearPinBtn" title="Clear">♥</button>
+          <button class="key-btn" data-key="0">0</button>
+          <button class="key-btn action-enter" id="enterPinBtn" title="Unlock">➔</button>
+        </div>
+
+        <div class="hint-text">🔒 Passcode: <strong>1234</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: UNLOCKED SURPRISES ==================== -->
+  <section class="screen" id="screen-surprises">
+    <div class="section-header">
+      <h2 class="serif-title">YOU UNLOCKED<br>SURPRISES</h2>
+      <p class="sub-caption">Tap any gift box to explore, Bestie ✨</p>
+    </div>
+
+    <div class="gifts-grid">
+      <!-- Gift 1: Tulips -->
+      <div class="gift-card" onclick="goToScreen('screen-tulips')">
+        <div class="gift-box-anim">
+          <svg width="108" height="108" viewBox="0 0 120 120">
+            <!-- Ribbon Bow -->
+            <path d="M60 36 C42 14, 24 26, 46 38" fill="#ff9ebb" stroke="#4a1c2d" stroke-width="2.5"/>
+            <path d="M60 36 C78 14, 96 26, 74 38" fill="#ff9ebb" stroke="#4a1c2d" stroke-width="2.5"/>
+            <!-- Box Lid -->
+            <rect x="20" y="36" width="80" height="16" rx="6" fill="#fff6d6" stroke="#4a1c2d" stroke-width="2.5"/>
+            <!-- Box Body -->
+            <rect x="25" y="52" width="70" height="50" rx="10" fill="#fffdf5" stroke="#4a1c2d" stroke-width="2.5"/>
+            <!-- Vertical Ribbon -->
+            <rect x="53" y="36" width="14" height="66" fill="#ff9ebb" stroke="#4a1c2d" stroke-width="2"/>
+            <!-- Cute Kawaii Face -->
+            <circle cx="42" cy="74" r="3" fill="#4a1c2d"/>
+            <circle cx="78" cy="74" r="3" fill="#4a1c2d"/>
+            <ellipse cx="37" cy="80" rx="4.5" ry="2.5" fill="#ffb3cd"/>
+            <ellipse cx="83" cy="80" rx="4.5" ry="2.5" fill="#ffb3cd"/>
+            <path d="M56 77 Q60 82 64 77" fill="none" stroke="#4a1c2d" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="gift-label">🌷 Favorite Tulips</span>
+      </div>
+
+      <!-- Gift 2: Songs -->
+      <div class="gift-card" onclick="goToScreen('screen-music')">
+        <div class="gift-box-anim">
+          <svg width="108" height="108" viewBox="0 0 120 120">
+            <path d="M60 36 C42 14, 24 26, 46 38" fill="#ff85af" stroke="#4a1c2d" stroke-width="2.5"/>
+            <path d="M60 36 C78 14, 96 26, 74 38" fill="#ff85af" stroke="#4a1c2d" stroke-width="2.5"/>
+            <rect x="20" y="36" width="80" height="16" rx="6" fill="#ffe8f1" stroke="#4a1c2d" stroke-width="2.5"/>
+            <rect x="25" y="52" width="70" height="50" rx="10" fill="#fff9fb" stroke="#4a1c2d" stroke-width="2.5"/>
+            <rect x="53" y="36" width="14" height="66" fill="#ff85af" stroke="#4a1c2d" stroke-width="2"/>
+            <circle cx="42" cy="74" r="3" fill="#4a1c2d"/>
+            <circle cx="78" cy="74" r="3" fill="#4a1c2d"/>
+            <ellipse cx="37" cy="80" rx="4.5" ry="2.5" fill="#ffb3cd"/>
+            <ellipse cx="83" cy="80" rx="4.5" ry="2.5" fill="#ffb3cd"/>
+            <path d="M56 77 Q60 82 64 77" fill="none" stroke="#4a1c2d" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="gift-label">🎵 Our Songs</span>
+      </div>
+
+      <!-- Gift 3: Love Letter -->
+      <div class="gift-card" onclick="goToScreen('screen-letter')">
+        <div class="gift-box-anim">
+          <svg width="108" height="108" viewBox="0 0 120 120">
+            <path d="M60 36 C42 14, 24 26, 46 38" fill="#ffa3c4" stroke="#4a1c2d" stroke-width="2.5"/>
+            <path d="M60 36 C78 14, 96 26, 74 38" fill="#ffa3c4" stroke="#4a1c2d" stroke-width="2.5"/>
+            <rect x="20" y="36" width="80" height="16" rx="6" fill="#fff6d6" stroke="#4a1c2d" stroke-width="2.5"/>
+            <rect x="25" y="52" width="70" height="50" rx="10" fill="#fffdf5" stroke="#4a1c2d" stroke-width="2.5"/>
+            <rect x="53" y="36" width="14" height="66" fill="#ffa3c4" stroke="#4a1c2d" stroke-width="2"/>
+            <circle cx="42" cy="74" r="3" fill="#4a1c2d"/>
+            <circle cx="78" cy="74" r="3" fill="#4a1c2d"/>
+            <ellipse cx="37" cy="80" rx="4.5" ry="2.5" fill="#ffb3cd"/>
+            <ellipse cx="83" cy="80" rx="4.5" ry="2.5" fill="#ffb3cd"/>
+            <path d="M56 77 Q60 82 64 77" fill="none" stroke="#4a1c2d" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="gift-label">💌 Secret Letter</span>
+      </div>
+    </div>
+
+    <button class="lock-screen-link" onclick="lockAgain()">🔒 Lock screen</button>
+  </section>
+
+  <!-- ==================== SCREEN 3: YOUR FAVORITE TULIPS ==================== -->
+  <section class="screen" id="screen-tulips">
+    <div class="section-header" style="margin-bottom: 6px;">
+      <div class="pill-badge">🌷 Interactive Bouquet</div>
+      <h2 class="serif-title">Your Favorite Tulips</h2>
+      <p class="sub-caption">Tap each tulip around the kitty to read a sweet note for Bestie</p>
+    </div>
+
+    <div class="tulips-stage">
+      <!-- Center Cute Kitty with Pink Bow & Bouquet -->
+      <div class="center-cat">
+        <svg width="175" height="215" viewBox="0 0 180 220">
+          <!-- Cat Ears -->
+          <polygon points="48,72 38,30 76,55" fill="#f7e3d4" stroke="#4a1c2d" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="132,72 142,30 104,55" fill="#f7e3d4" stroke="#4a1c2d" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="51,66 45,40 69,56" fill="#ffb3cd"/>
+          <polygon points="129,66 135,40 111,56" fill="#ffb3cd"/>
+          <!-- Pink Bow on Right Ear -->
+          <circle cx="128" cy="44" r="7" fill="#ff5c93" stroke="#4a1c2d" stroke-width="2"/>
+          <ellipse cx="116" cy="40" rx="10" ry="7" transform="rotate(-20 116 40)" fill="#ff85af" stroke="#4a1c2d" stroke-width="2"/>
+          <ellipse cx="139" cy="48" rx="10" ry="7" transform="rotate(-20 139 48)" fill="#ff85af" stroke="#4a1c2d" stroke-width="2"/>
+          <!-- Cat Body -->
+          <ellipse cx="90" cy="158" rx="42" ry="48" fill="#faeee4" stroke="#4a1c2d" stroke-width="2.5"/>
+          <!-- Cat Head -->
+          <ellipse cx="90" cy="88" rx="48" ry="40" fill="#faeee4" stroke="#4a1c2d" stroke-width="2.5"/>
+          <!-- Big Cute Eyes -->
+          <circle cx="72" cy="86" r="7" fill="#2d141e"/>
+          <circle cx="108" cy="86" r="7" fill="#2d141e"/>
+          <circle cx="70" cy="83" r="2.5" fill="#ffffff"/>
+          <circle cx="106" cy="83" r="2.5" fill="#ffffff"/>
+          <!-- Blush -->
+          <ellipse cx="60" cy="96" rx="7" ry="4" fill="#ffb3cd" opacity="0.8"/>
+          <ellipse cx="120" cy="96" rx="7" ry="4" fill="#ffb3cd" opacity="0.8"/>
+          <!-- Nose & Mouth -->
+          <polygon points="87,94 93,94 90,98" fill="#ff699c"/>
+          <path d="M83 101 Q90 107 90 98 Q90 107 97 101" fill="none" stroke="#4a1c2d" stroke-width="2" stroke-linecap="round"/>
+          <!-- Mini Bouquet Held by Kitty -->
+          <path d="M105 150 L132 126 M112 154 L142 136 M100 148 L122 120" stroke="#4caf50" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="122" cy="118" r="8" fill="#ff5c93"/>
+          <circle cx="134" cy="125" r="8" fill="#ff8fb7"/>
+          <circle cx="143" cy="136" r="8" fill="#ff5c93"/>
+          <!-- Paws -->
+          <ellipse cx="70" cy="154" rx="12" ry="9" fill="#faeee4" stroke="#4a1c2d" stroke-width="2"/>
+          <ellipse cx="106" cy="154" rx="12" ry="9" fill="#faeee4" stroke="#4a1c2d" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <!-- 6 Interactive Tulips -->
+      <button class="tulip-btn t-1" onclick="openTulip(0)" aria-label="Tulip 1">🌷</button>
+      <button class="tulip-btn t-2" onclick="openTulip(1)" aria-label="Tulip 2">🌷</button>
+      <button class="tulip-btn t-3" onclick="openTulip(2)" aria-label="Tulip 3">🌷</button>
+      <button class="tulip-btn t-4" onclick="openTulip(3)" aria-label="Tulip 4">🌷</button>
+      <button class="tulip-btn t-5" onclick="openTulip(4)" aria-label="Tulip 5">🌷</button>
+      <button class="tulip-btn t-6" onclick="openTulip(5)" aria-label="Tulip 6">🌷</button>
+    </div>
+
+    <button class="lock-screen-link" onclick="goToScreen('screen-surprises')">← Back to gifts</button>
+  </section>
+
+  <!-- Tulip Quote Modal -->
+  <div class="modal-backdrop" id="tulipModal" onclick="closeTulipModal(event)">
+    <div class="tulip-modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeTulipModal()">✕</button>
+      <div class="modal-doodle" id="modalDoodle" style="font-size: 3rem;">🐻💐</div>
+      <div class="modal-quote" id="modalQuote">You make my heart bloom</div>
+      <div class="modal-tap">Tap outside or ✕ to close</div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 4: SONGS THAT REMIND ME OF YOU ==================== -->
+  <section class="screen" id="screen-music">
+    <div class="music-board">
+      <!-- Top Row: Music Staff & Synced Lyrics Box -->
+      <div class="music-top-bar">
+        <div class="staff-doodle">
+          <svg width="100%" height="58" viewBox="0 0 320 58">
+            <line x1="10" y1="16" x2="310" y2="16" stroke="#b8889a" stroke-width="1.4"/>
+            <line x1="10" y1="26" x2="310" y2="26" stroke="#b8889a" stroke-width="1.4"/>
+            <line x1="10" y1="36" x2="310" y2="36" stroke="#b8889a" stroke-width="1.4"/>
+            <line x1="10" y1="46" x2="310" y2="46" stroke="#b8889a" stroke-width="1.4"/>
+            <text x="16" y="42" font-size="34" fill="#4a1c2d">𝄞</text>
+            <text x="72" y="28" font-size="20" fill="#ff5c93">♪</text>
+            <text x="135" y="34" font-size="24" fill="#4a1c2d">🐈‍⬛</text>
+            <text x="205" y="24" font-size="20" fill="#ff5c93">♫</text>
+            <text x="260" y="38" font-size="18" fill="#4a1c2d">♥</text>
+          </svg>
+        </div>
+
+        <div class="lyrics-banner" id="lyricsBox">
+          Press play to vibe to the lyrics ♪
+        </div>
+      </div>
+
+      <!-- Main 3-Column Player -->
+      <div class="music-main-grid">
+        <!-- Spotify-style Card -->
+        <div class="spotify-card">
+          <div class="album-cover" id="albumCover">
+            <div class="album-cover-art" id="albumEmoji">🌙✨</div>
+            <div class="album-tag">For Bestie</div>
+          </div>
+          <div class="song-meta">
+            <div>
+              <div class="song-title" id="trackTitle">Dandelions</div>
+              <div class="song-artist" id="trackArtist">Ruth B. • Acoustic Vibe</div>
+            </div>
+            <span style="color: #ff5c93; font-size: 1.2rem;">♥</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-fill" id="songProgress"></div>
+          </div>
+          <div class="player-controls">
+            <button class="ctrl-btn" onclick="prevTrack()" title="Previous">⏮</button>
+            <button class="play-circle-btn" id="cardPlayBtn" onclick="togglePlay()">▶</button>
+            <button class="ctrl-btn" onclick="nextTrack()" title="Next">⏭</button>
+          </div>
+        </div>
+
+        <!-- Center Title & Cute Doodle -->
+        <div class="music-center-title">
+          <div class="stacked-title">
+            SONGS<br>
+            <span style="font-size: 1.1rem; font-style: italic; color: #ff5c93;">THAT</span><br>
+            REMIND<br>
+            <span style="font-size: 1.1rem; font-style: italic; color: #ff5c93;">ME OF</span><br>
+            YOU
+          </div>
+          <div style="font-size: 2.5rem;">🎧🐱💕</div>
+        </div>
+
+        <!-- Spinning Vinyl Disc -->
+        <div class="vinyl-wrap">
+          <div class="vinyl-disc" id="vinylDisc">
+            <div class="vinyl-label">
+              <span>Bestie</span>
+              <span style="font-size: 0.52rem;">SIDE A ♥</span>
+              <div class="vinyl-hole"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="lock-screen-link" style="margin-top: 14px;" onclick="goToScreen('screen-surprises')">← Back to gifts</button>
+  </section>
+
+  <!-- ==================== SCREEN 5: LOVE LETTER ENVELOPE ==================== -->
+  <section class="screen" id="screen-letter">
+    <div class="letter-actions-top">
+      <button class="mini-pill-btn" id="envelopeToggleBtn" onclick="toggleEnvelope(false)" style="display:none;">✉️ Envelope</button>
+      <button class="mini-pill-btn" onclick="replayLetter()">↻ Replay</button>
+    </div>
+
+    <!-- Closed Envelope State -->
+    <div class="envelope-stage" id="closedEnvelope" onclick="toggleEnvelope(true)">
+      <div class="bear-peeking">
+        <svg width="110" height="74" viewBox="0 0 110 74">
+          <circle cx="28" cy="24" r="14" fill="#edd5c5" stroke="#4a1c2d" stroke-width="2.5"/>
+          <circle cx="82" cy="24" r="14" fill="#edd5c5" stroke="#4a1c2d" stroke-width="2.5"/>
+          <ellipse cx="55" cy="48" rx="36" ry="30" fill="#f5e3d7" stroke="#4a1c2d" stroke-width="2.5"/>
+          <circle cx="43" cy="44" r="3.5" fill="#4a1c2d"/>
+          <circle cx="67" cy="44" r="3.5" fill="#4a1c2d"/>
+          <ellipse cx="55" cy="52" rx="7" ry="5" fill="#ffffff"/>
+          <circle cx="55" cy="50" r="3" fill="#4a1c2d"/>
+        </svg>
+      </div>
+      <div class="envelope-box">
+        <div class="envelope-flap"></div>
+        <div class="envelope-card-center">Letter for Bestie ♥</div>
+      </div>
+      <div class="tap-envelope-hint">✉️ Click to open letter</div>
+    </div>
+
+    <!-- Opened Lined Letter Paper -->
+    <div class="letter-paper-wrap" id="openedLetter">
+      <div class="lined-paper">
+        <span class="sticker st-tl">🎀</span>
+        <span class="sticker st-tr">🐼💕</span>
+        <span class="sticker st-bl">🐱🌷</span>
+        <span class="sticker st-br">🐹💖</span>
+
+        <div class="letter-top-doodle">
+          <span style="font-size: 1.5rem;">💌✨</span>
+          <span style="font-size: 0.85rem; color: #8c5a6c; font-weight: 600;">Special Delivery</span>
+        </div>
+
+        <div class="letter-greeting">My Dearest Bestie,</div>
+
+        <div class="letter-body" id="letterTextContainer"></div>
+
+        <div class="letter-signoff">
+          <div class="sign-small">Always & forever,</div>
+          <div class="sign-name">Yours Truly ♥</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="lock-screen-link" style="margin-top: 16px;" onclick="goToScreen('screen-surprises')">← Back to gifts</button>
+  </section>
+
+  <!-- ==================== FLOATING AUDIO WAVEFORM BAR ==================== -->
+  <div class="bottom-audio-bar">
+    <button class="audio-play-toggle" id="globalPlayBtn" onclick="togglePlay()" title="Play / Pause Music">▶</button>
+    <div class="waveform-bars" id="waveformBars">
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+    </div>
+    <span class="audio-tag" id="globalAudioLabel">For Bestie ♪</span>
+  </div>
+
+  <script>
+
+    function playBeep(freq, duration) {
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+    /* ================= 1. FLOATING PARTICLES ================= */
+    const heartsContainer = document.getElementById('floatingHearts');
+    const symbols = ['♥', '✿', '✦', '♡', '🌸'];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('span');
+      el.className = 'float-particle';
+      el.textContent = symbols[i % symbols.length];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (12 + Math.random() * 14) + 'px';
+      el.style.animationDuration = (9 + Math.random() * 10) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      heartsContainer.appendChild(el);
+    }
+
+    /* ================= 2. SCREEN NAVIGATION ================= */
+    const screenOrder = ['screen-surprises', 'screen-tulips', 'screen-music', 'screen-letter'];
+    let currentScreen = 'screen-lock';
+
+    function goToScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(screenId);
+      if (target) {
+        target.classList.add('active');
+        currentScreen = screenId;
+      }
+      updateSideArrows();
+    }
+
+    function updateSideArrows() {
+      const prevBtn = document.getElementById('prevNavBtn');
+      const nextBtn = document.getElementById('nextNavBtn');
+      const idx = screenOrder.indexOf(currentScreen);
+
+      if (idx === -1) {
+        prevBtn.classList.remove('visible');
+        nextBtn.classList.remove('visible');
+      } else {
+        prevBtn.classList.toggle('visible', idx > 0);
+        nextBtn.classList.toggle('visible', idx < screenOrder.length - 1);
+      }
+    }
+
+    document.getElementById('prevNavBtn').addEventListener('click', () => {
+      const idx = screenOrder.indexOf(currentScreen);
+      if (idx > 0) goToScreen(screenOrder[idx - 1]);
+    });
+
+    document.getElementById('nextNavBtn').addEventListener('click', () => {
+      const idx = screenOrder.indexOf(currentScreen);
+      if (idx >= 0 && idx < screenOrder.length - 1) goToScreen(screenOrder[idx + 1]);
+    });
+
+    function lockAgain() {
+      enteredPin = '';
+      updatePinDots();
+      goToScreen('screen-lock');
+    }
+
+    /* ================= 3. SECRET CODE KEYPAD (1234) ================= */
+    const SECRET_CODE = '1234';
+    let enteredPin = '';
+
+    function updatePinDots() {
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById('dot-' + i);
+        dot.classList.toggle('filled', i < enteredPin.length);
+      }
+    }
+
+    function handleDigit(digit) {
+      playBeep(520 + enteredPin.length * 60, 0.08);
+      if (enteredPin.length < 4) {
+        enteredPin += digit;
+        updatePinDots();
+        if (enteredPin.length === 4) {
+          setTimeout(checkPin, 260);
+        }
+      }
+    }
+
+    function checkPin() {
+      if (enteredPin === SECRET_CODE) {
+        playBeep(780, 0.16);
+        goToScreen('screen-surprises');
+      } else {
+        const dotsWrap = document.getElementById('heartDots');
+        dotsWrap.classList.add('shake');
+        playBeep(220, 0.22);
+        setTimeout(() => {
+          dotsWrap.classList.remove('shake');
+          enteredPin = '';
+          updatePinDots();
+        }, 420);
+      }
+    }
+
+    document.querySelectorAll('.key-btn[data-key]').forEach(btn => {
+      btn.addEventListener('click', () => handleDigit(btn.dataset.key));
+    });
+
+    document.getElementById('clearPinBtn').addEventListener('click', () => {
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots();
+      playBeep(400, 0.07);
+    });
+
+    document.getElementById('enterPinBtn').addEventListener('click', checkPin);
+
+    // Keyboard Support
+    document.addEventListener('keydown', (e) => {
+      if (currentScreen !== 'screen-lock') return;
+      if (e.key >= '0' && e.key <= '9') handleDigit(e.key);
+      if (e.key === 'Backspace') {
+        enteredPin = enteredPin.slice(0, -1);
+        updatePinDots();
+      }
+      if (e.key === 'Enter') checkPin();
+    });
+
+    /* ================= 4. TULIPS INTERACTIVE POPUPS ================= */
+    const tulipMessages = [
+      { doodle: '🐻💐', text: 'You make my heart bloom, Bestie' },
+      { doodle: '🐱🌷', text: 'I choose you every single day' },
+      { doodle: '🐰🍓', text: 'Life feels sweeter with you' },
+      { doodle: '💞✨', text: 'My love for you keeps growing' },
+      { doodle: '🧸🎀', text: 'You are my favorite notification' },
+      { doodle: '🌸👑', text: 'Every moment with you is magic' }
+    ];
+
+    function openTulip(index) {
+      playBeep(660, 0.1);
+      document.querySelectorAll('.tulip-btn')[index].classList.add('visited');
+      document.getElementById('modalDoodle').textContent = tulipMessages[index].doodle;
+      document.getElementById('modalQuote').textContent = tulipMessages[index].text;
+      document.getElementById('tulipModal').classList.add('open');
+    }
+
+    function closeTulipModal() {
+      document.getElementById('tulipModal').classList.remove('open');
+    }
+
+    /* ================= 5. MUSIC PLAYER & SYNTH MELODY ================= */
+    const tracks = [
+      {
+        title: 'Dandelions',
+        artist: 'Ruth B. • Acoustic Vibe',
+        emoji: '🌙✨',
+        gradient: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 55%, #a18cd1 100%)',
+        lyrics: [
+          'Singing along...',
+          'Dance with me under the diamonds ✨',
+          'Stay with me here in the silence 💕',
+          'I see forever in your eyes, Bestie 🌸'
+        ],
+        notes: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99]
+      },
+      {
+        title: 'Give Me Your Forever',
+        artist: 'Zack Tabudlo • Soft Piano',
+        emoji: '🌅💖',
+        gradient: 'linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)',
+        lyrics: [
+          'Singing along...',
+          'My heart was beating loud like I’ve never felt before 💓',
+          'Do you remember the day we smiled? 🌷',
+          'You are my favorite person in the world ♥'
+        ],
+        notes: [440.00, 523.25, 659.25, 783.99, 698.46, 659.25, 587.33, 523.25]
+      }
+    ];
+
+    let currentTrackIdx = 0;
+    let isPlaying = false;
+    let lyricStep = 0;
+    let lyricTimer = null;
+    let audioCtx = null;
+    let melodyTimer = null;
+    let noteIndex = 0;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playBeep(freq, duration) {
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+       
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function startMelodyLoop() {
+      stopMelodyLoop();
+      const track = tracks[currentTrackIdx];
+      melodyTimer = setInterval(() => {
+        if (!isPlaying) return;
+        const freq = track.notes[noteIndex % track.notes.length];
+        playBeep(freq, 0.45);
+        noteIndex++;
+      }, 520);
+    }
+
+    function stopMelodyLoop() {
+      if (melodyTimer) clearInterval(melodyTimer);
+    }
+
+    function loadTrack(idx) {
+      currentTrackIdx = (idx + tracks.length) % tracks.length;
+      const t = tracks[currentTrackIdx];
+      document.getElementById('trackTitle').textContent = t.title;
+      document.getElementById('trackArtist').textContent = t.artist;
+      document.getElementById('albumEmoji').textContent = t.emoji;
+      document.getElementById('albumCover').style.background = t.gradient;
+      document.getElementById('globalAudioLabel').textContent = t.title + ' ♪';
+      lyricStep = 0;
+      noteIndex = 0;
+      updateLyricDisplay();
+    }
+
+    function updateLyricDisplay() {
+      const box = document.getElementById('lyricsBox');
+      if (!isPlaying) {
+        box.textContent = 'Press play to vibe to the lyrics ♪';
+        return;
+      }
+      const lines = tracks[currentTrackIdx].lyrics;
+      box.textContent = lines[lyricStep % lines.length];
+      const pct = ((lyricStep % lines.length) + 1) / lines.length * 100;
+      document.getElementById('songProgress').style.width = pct + '%';
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      const vinyl = document.getElementById('vinylDisc');
+      const wave = document.getElementById('waveformBars');
+      const gBtn = document.getElementById('globalPlayBtn');
+      const cBtn = document.getElementById('cardPlayBtn');
+
+      if (isPlaying) {
+        initAudio();
+        vinyl.classList.add('spinning');
+        wave.classList.add('playing');
+        gBtn.textContent = '❚❚';
+        cBtn.textContent = '❚❚';
+        updateLyricDisplay();
+        startMelodyLoop();
+        lyricTimer = setInterval(() => {
+          lyricStep++;
+          updateLyricDisplay();
+        }, 2600);
+      } else {
+        vinyl.classList.remove('spinning');
+        wave.classList.remove('playing');
+        gBtn.textContent = '▶';
+        cBtn.textContent = '▶';
+        clearInterval(lyricTimer);
+        stopMelodyLoop();
+        updateLyricDisplay();
+      }
+    }
+
+    function nextTrack() {
+      loadTrack(currentTrackIdx + 1);
+    }
+
+    function prevTrack() {
+      loadTrack(currentTrackIdx - 1);
+    }
+
+    /* ================= 6. LOVE LETTER ENVELOPE & TYPEWRITER ================= */
+    const letterParagraphs = [
+      "You make my life feel more beautiful and meaningful, and I feel so lucky to have you, Bestie. I love you wholeheartedly, and I can’t wait to continue loving you for the rest of my life.",
+      "You make me smile, you make me feel safe, and you bring so much happiness into my world. I may not say this every day, but you truly are the most beautiful person in my eyes.",
+      "Thank you for being you and for filling my heart with so much love. No matter what happens, I will always choose you, cherish you, and stand by your side."
+    ];
+
+    let typingTimeout = null;
+
+    function toggleEnvelope(open) {
+      const closedEl = document.getElementById('closedEnvelope');
+      const openedEl = document.getElementById('openedLetter');
+      const envBtn = document.getElementById('envelopeToggleBtn');
+
+      if (open) {
+        playBeep(620, 0.14);
+        closedEl.style.display = 'none';
+        openedEl.classList.add('open');
+        envBtn.style.display = 'inline-flex';
+        startLetterTypewriter();
+      } else {
+        clearTimeout(typingTimeout);
+        openedEl.classList.remove('open');
+        closedEl.style.display = 'flex';
+        envBtn.style.display = 'none';
+      }
+    }
+
+    function startLetterTypewriter() {
+      clearTimeout(typingTimeout);
+      const container = document.getElementById('letterTextContainer');
+      container.innerHTML = '';
+      let pIdx = 0;
+      let charIdx = 0;
+
+      function typeNext() {
+        if (pIdx >= letterParagraphs.length) return;
+        let pEl = container.children[pIdx];
+        if (!pEl) {
+          pEl = document.createElement('p');
+          container.appendChild(pEl);
+        }
+        const currentStr = letterParagraphs[pIdx];
+        pEl.textContent = currentStr.slice(0, charIdx + 1);
+        charIdx++;
+
+        if (charIdx < currentStr.length) {
+          typingTimeout = setTimeout(typeNext, 18);
+        } else {
+          pIdx++;
+          charIdx = 0;
+          typingTimeout = setTimeout(typeNext, 220);
+        }
+      }
+      typeNext();
+    }
+
+    function replayLetter() {
+      const openedEl = document.getElementById('openedLetter');
+      if (!openedEl.classList.contains('open')) {
+        toggleEnvelope(true);
+      } else {
+        startLetterTypewriter();
+      }
+    }
+  </script>
+</body>
+</html>
